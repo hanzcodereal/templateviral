@@ -1,0 +1,80 @@
+@font-face { font-family: Caprasimo; src: url("/fonts/caprasimo-regular.ttf"); font-display: swap; }
+:root { --bg: #F6EFE6; --surface: #E9DCCB; --text: #2B1D14; --accent: #A8643A; --accent-dark: #8A4F2B; --muted: #8C7B6B; --soft: #645447; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font: 16px/1.6 "Figtree Variable", system-ui, sans-serif; }
+h1, h2, h3 { font-family: Caprasimo, Georgia, serif; font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+a { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 20px; }
+.bar a img { display: block; height: 40px; width: auto; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.bar nav { display: flex; gap: 20px; }
+.bar nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+.btn, .chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.btn { background: var(--accent); color: #fff; }
+.btn:hover { background: var(--accent-dark); }
+.btn:disabled { background: var(--muted); cursor: default; }
+.tonal { background: var(--surface); color: var(--text); }
+.tonal:hover { background: #DECBB3; }
+.chip { min-height: 40px; padding: 0 16px; background: transparent; color: var(--text); border: 1px solid var(--muted); border-radius: 12px; }
+.chip[aria-pressed="true"] { background: var(--surface); border-color: var(--surface); }
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 32px; background: var(--surface); border-radius: 32px; padding: 40px 28px; max-width: min(1000px, calc(100% - 32px)); }
+.hero p { margin: 16px 0 24px; max-width: 44ch; }
+.heromark { width: clamp(100px, 22vw, 240px); }
+.search { display: flex; gap: 8px; margin: 16px 0; }
+input:not([type="file"]), select { min-height: 48px; border: 1px solid var(--muted); border-radius: 16px; background: var(--bg); color: var(--text); font: inherit; padding: 0 16px; }
+.search input { flex: 1; min-width: 0; }
+.chips, .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.grid { list-style: none; padding: 24px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.card { width: 100%; display: flex; flex-direction: column; text-align: left; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.card img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 20px; background: var(--surface); margin-bottom: 8px; }
+.card span { color: var(--soft); font-size: .875rem; }
+.note { padding: 16px 0; color: var(--soft); }
+.more { display: flex; margin: 0 auto; }
+dialog { margin: auto; width: min(420px, calc(100% - 24px)); max-height: 92dvh; border: 0; border-radius: 28px; background: var(--bg); color: var(--text); }
+dialog::backdrop { background: rgb(43 29 20 / .6); }
+.sheet { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.sheet video, .sheet > img { width: 100%; max-height: 45dvh; object-fit: contain; border-radius: 16px; }
+.sheet label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.about { max-width: 720px; }
+.about h2 { margin: 32px 0 12px; }
+.about p { margin-bottom: 12px; }
+details { background: var(--surface); border-radius: 16px; padding: 14px 18px; margin-bottom: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: 8px 0 0; }
+.dev { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; max-width: 560px; }
+.avatar { border-radius: 48px; }
+.support { background: var(--surface); border-radius: 28px; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.support img { max-width: 100%; height: auto; border-radius: 16px; }
+@media (max-width: 520px) { .hero { flex-direction: column-reverse; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+header.bar { position: sticky; top: 0; z-index: 5; max-width: none; padding: 12px max(20px, calc((100% - 1000px) / 2)); background: var(--bg); border-bottom: 1px solid var(--surface); }
+section { scroll-margin-top: 96px; }
+.search input { border-radius: 999px; padding: 0 20px; background: #fff8f0; }
+.chips { overflow-x: auto; flex-wrap: nowrap; padding: 4px; }
+.chip { white-space: nowrap; }
+.thumb { position: relative; display: block; margin-bottom: 8px; }
+.card .thumb img { display: block; margin: 0; }
+.thumb b { position: absolute; right: 8px; bottom: 8px; background: var(--text); color: var(--bg); border-radius: 8px; padding: 0 8px; font-size: .75rem; }
+.card { padding: 0; }
+.card strong { line-height: 1.35; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ghost { aspect-ratio: 9/16; border-radius: 20px; background: var(--surface); }
+.sheethead { display: flex; gap: 12px; justify-content: space-between; align-items: start; }
+.sheet .row .btn { flex: 1; padding: 0 12px; }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+dl div { background: var(--surface); border-radius: 14px; padding: 8px 12px; }
+dt { font-size: .8rem; color: var(--soft); }
+dd { font-weight: 600; }
+.related { display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0; }
+.related button { flex: 0 0 80px; border: 0; padding: 0; background: none; cursor: pointer; }
+.related img { width: 80px; aspect-ratio: 9/16; object-fit: cover; border-radius: 12px; }
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr 1fr; gap: 12px; } dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 28px 28px 0 0; } }
+.presets { list-style: none; padding: 0; display: grid; gap: 8px; }
+.presets li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border-radius: 18px; padding: 12px 16px; }
+.presets div { min-width: 0; display: flex; flex-direction: column; }
+.presets li .btn { background: var(--bg); }
+.sheet > img { flex-shrink: 0; }
